@@ -24,11 +24,12 @@ def load(name, required):
     return rows
 
 load("materials.csv", ["material","am_processes","standards","source"])
-devices = load("devices.csv", ["device","manufacturer","anatomy","material","process","fda_510k","year","source"])
+devices = load("devices.csv", ["device","manufacturer","anatomy","material","process","fda_510k","year","region","regulatory_id","source"])
 load("design-parameters.csv", ["parameter","range_or_value","finding","source"])
 load("standards.csv", ["standard_id","title","scope","year_or_version","applies_to","source"])
 load("companies.csv", ["company","headquarters_country","product_lines","materials","processes","notable_products","source"])
 evidence = load("evidence.csv", ["study","authors","year","design","anatomy","device_or_material","sample_size","key_finding","doi","source"])
+patents = load("patents.csv", ["publication_number","title","assignee","priority_year","family_or_status","topic","source"])
 load("processes.csv", ["process","material_class","typical_parameters","layer_thickness_um","build_atmosphere","post_processing","implant_applications","limitations","source"])
 dois = [r["doi"].strip().lower() for r in evidence]
 if len(dois) != len(set(dois)): errors.append("evidence.csv: duplicate DOI")
@@ -45,6 +46,13 @@ for i, r in enumerate(devices, start=2):
         errors.append(f"devices.csv line {i}: duplicate device {r['device']!r}")
     seen.add(key)
 
+
+pubs=[r["publication_number"].strip() for r in patents]
+if len(pubs)!=len(set(pubs)): errors.append("patents.csv: duplicate publication_number")
+for i,r in enumerate(patents,start=2):
+    if "patents.google.com/patent/" not in r["source"]: errors.append(f"patents.csv line {i}: source not Google Patents URL")
+for i,r in enumerate(devices,start=2):
+    if r["region"].strip() not in {"US","EU","CN","JP","KR","unknown"}: errors.append(f"devices.csv line {i}: bad region {r['region']!r}")
 if errors:
     print("\nFAILED:")
     for e in errors:

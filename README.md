@@ -47,15 +47,16 @@ pre-print check): [`docs/tutorial-cranial.md`](docs/tutorial-cranial.md).
 
 | File | Records | Contents |
 |---|---|---|
-| `data/devices.csv` | 188 | 3D-printed implants by regulatory route: 135 with verified FDA 510(k) numbers, plus FDA PMA/HDE/De Novo, CE-marked (EU) standard products and EU MDR custom-made devices (not CE-marked, labelled as such in `source`) — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental (incl. subperiosteal), trauma, limb salvage |
+| `data/devices.csv` | 265 | 3D-printed implants by region/regulatory route (`region`, `regulatory_id` columns): US 166 (160 with verified FDA 510(k) numbers, plus PMA/HDE/De Novo), EU 38 (CE-marked standard products and EU MDR custom-made, labelled in `source`), CN 31 (NMPA registrations, e.g. AK Medical), JP 11 (PMDA), KR 10 (MFDS), 9 region unknown — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental (incl. subperiosteal), trauma, limb salvage |
 | `data/materials.csv` | 25 | Implant materials (Ti alloys incl. Ti-6Al-7Nb/TiZr/Ti-13Nb-13Zr, CoCr, tantalum, niobium, PEEK/CFR-PEEK/PEKK, zirconia, alumina, HA, β-TCP, bioactive glass, Mg/Zn alloys, 316L, PCL/PLA, NiTi, UHMWPE): AM processes, modulus/strength ranges, standards, post-processing, sterilization |
 | `data/design-parameters.csv` | 26 | Pore size / porosity / lattice (TPMS, BCC, honeycomb) evidence for bone ingrowth, fatigue, roughness, cleaning validation, wall thickness, coatings, sterilization effects — with DOI/literature citations |
 | `data/standards.csv` | 32 | ASTM / ISO / FDA / EU / IMDRF standards and guidance for AM implants: scope, version, applicability |
 | `data/companies.csv` | 28 | Major AM implant manufacturers: product lines, materials, processes, notable products, HQ country |
-| `data/evidence.csv` | 33 | Clinical evidence: systematic reviews/meta-analyses, RCTs and cohorts on AM implants (spine, hip/pelvis, dental, CMF, trauma, knee, ankle) with verified DOIs; note some trauma/knee rows cover printed models/instrumentation, not the implant itself |
+| `data/evidence.csv` | 64 | Clinical evidence: systematic reviews/meta-analyses, RCTs and cohorts on AM implants (spine, hip/pelvis, dental, CMF, trauma, knee, ankle) with verified DOIs (incl. tumour/limb-salvage prostheses, cranial repair, subperiosteal dental implants long-term follow-up); note some trauma/knee rows cover printed models/instrumentation, not the implant itself |
+| `data/patents.csv` | 33 | Key AM-implant patents (porous lattice, spinal cages, acetabular cups, PEEK printing, dental, custom CMF): publication number, title, assignee, priority year — each verified on Google Patents |
 | `data/processes.csv` | 31 | AM process x material-class parameter windows (LPBF/SLM, EBM, DED, binder jetting, FDM/FFF, SLS, SLA/DLP, material jetting, robocasting, cold spray): layer thickness, atmosphere, post-processing, limitations — unverified values marked `unknown` |
 
-See `docs/qc-checklist.md` for print-parameter and quality-control checklists
+See `docs/timeline.md` for a sourced history of AM implants (1985–2022), `docs/qc-checklist.md` for print-parameter and quality-control checklists
 (general public knowledge; no proprietary production data), and `docs/benchmark.md`
 for how this dataset compares with other GitHub repositories in the field.
 
