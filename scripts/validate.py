@@ -26,6 +26,8 @@ def load(name, required):
 load("materials.csv", ["material","am_processes","standards","source"])
 devices = load("devices.csv", ["device","manufacturer","anatomy","material","process","fda_510k","year","source"])
 load("design-parameters.csv", ["parameter","range_or_value","finding","source"])
+load("standards.csv", ["standard_id","title","scope","year_or_version","applies_to","source"])
+load("companies.csv", ["company","headquarters_country","product_lines","materials","processes","notable_products","source"])
 
 seen = set()
 for i, r in enumerate(devices, start=2):

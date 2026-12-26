@@ -11,14 +11,17 @@ could not be verified are marked `unknown` rather than guessed.
 
 ## Data tables
 
-| File | Contents |
-|---|---|
-| `data/materials.csv` | Implant materials (Ti alloys, CoCr, tantalum, PEEK/PEKK, zirconia, Mg alloys, PCL/PLA, NiTi): AM processes, modulus/strength ranges, standards (ASTM F2924/F3001/F1580, ISO 13356…), post-processing, sterilization |
-| `data/devices.csv` | FDA 510(k)-cleared 3D-printed implants: device, manufacturer, anatomy, material, process, 510(k) number/year |
-| `data/design-parameters.csv` | Pore size / porosity / lattice evidence for bone ingrowth, with literature citations |
+| File | Records | Contents |
+|---|---|---|
+| `data/devices.csv` | 110 | FDA 510(k)-cleared 3D-printed implants (108 with verified 510(k) numbers): device, manufacturer, anatomy, material, process, 510(k) number/year — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental, limb salvage |
+| `data/materials.csv` | 25 | Implant materials (Ti alloys incl. Ti-6Al-7Nb/TiZr/Ti-13Nb-13Zr, CoCr, tantalum, niobium, PEEK/CFR-PEEK/PEKK, zirconia, alumina, HA, β-TCP, bioactive glass, Mg/Zn alloys, 316L, PCL/PLA, NiTi, UHMWPE): AM processes, modulus/strength ranges, standards, post-processing, sterilization |
+| `data/design-parameters.csv` | 26 | Pore size / porosity / lattice (TPMS, BCC, honeycomb) evidence for bone ingrowth, fatigue, roughness, cleaning validation, wall thickness, coatings, sterilization effects — with DOI/literature citations |
+| `data/standards.csv` | 32 | ASTM / ISO / FDA / EU / IMDRF standards and guidance for AM implants: scope, version, applicability |
+| `data/companies.csv` | 28 | Major AM implant manufacturers: product lines, materials, processes, notable products, HQ country |
 
 See `docs/qc-checklist.md` for print-parameter and quality-control checklists
-(general public knowledge; no proprietary production data).
+(general public knowledge; no proprietary production data), and `docs/benchmark.md`
+for how this dataset compares with other GitHub repositories in the field.
 
 ## Validation
 
@@ -45,7 +48,8 @@ when reusing.
 
 ## 中文说明
 
-3D 打印（增材制造）医疗植入物的结构化开放数据库：材料、FDA 已获批器械、骨长入设计
-参数（孔径/孔隙率/晶格）、打印与质检清单。每条记录带出处，查不到的标 `unknown`，
+3D 打印（增材制造）医疗植入物的结构化开放数据库：FDA 已获批器械 110 条（108 条带
+核实 510(k) 号）、材料 25 种、骨长入设计参数 26 条、标准/指南 32 条、厂商 28 家，
+另有打印与质检清单及同领域对标（`docs/benchmark.md`）。每条记录带出处，查不到的标 `unknown`，
 绝不编造 510(k) 号或力学数值。**本库仅供信息与工程参考，不是医疗建议**，临床决策
 请遵医嘱与厂家说明书。代码 MIT 许可，数据 CC BY 4.0（引用请注明本库）。
