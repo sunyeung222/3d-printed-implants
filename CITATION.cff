@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this dataset or these tools, please cite them as below."
+title: "3D-Printed Implants: Structured Open Database and Cranial-Plate Example Tools"
+abstract: >-
+  Source-cited structured data on additively manufactured medical implants
+  (materials, FDA-cleared devices, design parameters, standards, companies,
+  clinical evidence, process windows), plus small Python tools for lattice
+  generation, porosity/wall-thickness estimation and pre-print mesh checks,
+  and a synthetic cranial-plate worked example. Research/education only;
+  not for clinical use.
+authors:
+  - alias: sunyeung222
+repository-code: "https://github.com/sunyeung222/3d-printed-implants"
+license: Apache-2.0
+keywords:
+  - 3d-printing
+  - additive-manufacturing
+  - medical-devices
+  - implants
+  - cranioplasty
+  - open-data

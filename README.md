@@ -1,13 +1,47 @@
-# 3D-Printed Implants — Structured Open Database
+# 3D-Printed Implants — Open Database + Cranial-Plate Example
 
-An open, source-cited dataset on additively manufactured (3D-printed) medical implants:
-materials, FDA-cleared devices, design parameters for bone ingrowth, and manufacturing/QC
-checklists. Maintained by **sunyeung222**. Every record carries a `source`; values that
-could not be verified are marked `unknown` rather than guessed.
+**One line:** a source-cited open database of 3D-printed (additively
+manufactured) medical implants, plus small runnable tools and a synthetic
+cranial-plate worked example (design → lattice/porosity → FEBio simulation
+→ pre-print check). Maintained by **sunyeung222**. Every data record carries
+a `source`; unverified values are marked `unknown` （待核实）, never guessed.
 
-> **Not medical advice.** This repository is an information and engineering reference only.
-> It does not recommend any device, material, or treatment for any patient. Clinical
-> decisions belong to qualified professionals using the manufacturer's instructions for use.
+> **Research and education only — not for clinical use.** This repository
+> does not recommend any device, material, or treatment. The example plate
+> is synthetic geometry, not patient data and not a device design.
+
+![Synthetic cranial plate](docs/images/cranial-plate.svg)
+![Gyroid lattice](docs/images/lattice.svg)
+![FEBio demo displacement](docs/images/febio-displacement.svg)
+
+## Quick start
+
+Requires Python 3 + numpy (matplotlib only for figures).
+
+```bash
+git clone https://github.com/sunyeung222/3d-printed-implants
+cd 3d-printed-implants
+python3 examples/cranial-plate/run_all.py
+```
+
+Expected output (abridged): synthetic plate generated (~376k triangles,
+90 x 90 x 17.6 mm), pre-print check PASS/WARN lines with no FAIL, gyroid
+lattice at ~0.70 estimated porosity, porosity/wall-thickness report, FEBio
+model written (simulated only if `FEBIO_BIN` points to a FEBio binary),
+ending with `quick start finished OK`.
+
+Tools:
+
+```bash
+python3 tools/lattice.py --type gyroid --cell 2.0 --size 10 --porosity 0.7 --out gyroid.stl
+python3 tools/porosity.py gyroid.stl
+python3 tools/preprint_check.py part.stl --build-volume 150 150 150 --min-wall 0.4
+python3 scripts/validate.py          # validate all data tables
+python3 tests/run_tests.py           # run tests (or: python3 -m pytest tests/ -q)
+```
+
+Full workflow tutorial (CT → 3D Slicer segmentation → design → FEBio →
+pre-print check): [`docs/tutorial-cranial.md`](docs/tutorial-cranial.md).
 
 ## Data tables
 
@@ -25,34 +59,51 @@ See `docs/qc-checklist.md` for print-parameter and quality-control checklists
 (general public knowledge; no proprietary production data), and `docs/benchmark.md`
 for how this dataset compares with other GitHub repositories in the field.
 
-## Validation
+## Roadmap
 
-```bash
-python3 scripts/validate.py
-```
-
-Checks: required columns, non-empty `source` on every row, 510(k) number format
-(`K` + 6 digits or `unknown`), no duplicate devices.
+- [x] Source-cited database: devices / materials / design parameters /
+      standards / companies / evidence / processes
+- [x] Synthetic cranial-plate MVP: generator, lattice + porosity tools,
+      pre-print check, FEBio demo model, tutorial, tests
+- [ ] More anatomy worked examples (same synthetic-first approach)
+- [ ] Static searchable web view of the tables (GitHub Pages)
+- [ ] Zenodo release DOI for citable snapshots
 
 ## Contributing
 
-Pull requests welcome. Rules: (1) every new/changed record needs a verifiable public
-source (FDA record, standard, manufacturer IFU, peer-reviewed paper); (2) mark unverified
-values `unknown` — never invent 510(k) numbers or mechanical properties; (3) run the
-validator before submitting.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Short version: every record needs
+a verifiable public source, unverified = `unknown`, no patient data, run
+the validator and tests before submitting. Issue templates are provided
+for bug reports and data corrections.
 
 ## License
 
-Code: MIT (see `LICENSE`). Data (`data/*.csv`, `docs/`): CC BY 4.0 — cite this repository
-when reusing.
+Code: **Apache-2.0** (see `LICENSE`). Own data and documentation
+(`data/*.csv`, `docs/`): **CC BY 4.0** — cite this repository when reusing
+(see `CITATION.cff`). Third-party material (e.g. public datasets linked
+from the tutorial, standards and papers cited in `source` columns) remains
+under its own licence; only bibliographic references are included here.
 
 ---
 
 ## 中文说明
 
-3D 打印（增材制造）医疗植入物的结构化开放数据库：器械 188 条（135 条带核实 FDA 510(k) 号，另含 PMA/HDE/De Novo、
-CE 标记欧洲器械与 EU MDR 定制器械）、材料 25 种、骨长入设计参数 26 条、标准/指南 32 条、
-厂商 28 家、临床证据 33 条（带 DOI）、工艺参数窗 31 条，
-另有打印与质检清单及同领域对标（`docs/benchmark.md`）。每条记录带出处，查不到的标 `unknown`，
-绝不编造 510(k) 号或力学数值。**本库仅供信息与工程参考，不是医疗建议**，临床决策
-请遵医嘱与厂家说明书。代码 MIT 许可，数据 CC BY 4.0（引用请注明本库）。
+**一句话：** 3D 打印（增材制造）医疗植入物的结构化开放数据库（每条带出处，
+查不到标 `unknown`/待核实，绝不编造），外加可直接运行的小工具与一个合成
+颅骨修补板完整示例（设计→晶格/孔隙率→FEBio 仿真→打印前检查）。
+
+**仅供研究学习，不可直接用于临床。** 示例修补板是程序化合成几何，
+不是患者数据，也不是器械设计。
+
+快速开始：`python3 examples/cranial-plate/run_all.py`（需 Python 3 + numpy；
+FEBio 仿真仅在设置 `FEBIO_BIN` 时运行，未设置时只生成模型文件并明说未运行）。
+
+数据表：器械 188 条（135 条带核实 FDA 510(k) 号，另含 PMA/HDE/De Novo、
+CE 标记欧洲器械与 EU MDR 定制器械）、材料 25 种、骨长入设计参数 26 条、
+标准/指南 32 条、厂商 28 家、临床证据 33 条（带 DOI）、工艺参数窗 31 条，
+另有打印质检清单（`docs/qc-checklist.md`）、同领域对标
+（`docs/benchmark.md`）与颅骨修补板教程（`docs/tutorial-cranial.md`）。
+
+许可证：代码 Apache-2.0，自有数据与文档 CC BY 4.0（引用见 `CITATION.cff`）；
+第三方内容（教程链接的公开数据集、数据表中引用的标准与论文）保留其原有
+许可，本库仅含书目引用。贡献规则见 `CONTRIBUTING.md`。

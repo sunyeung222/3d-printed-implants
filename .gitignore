@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+examples/cranial-plate/plate.stl
+examples/cranial-plate/gyroid.stl
+examples/cranial-plate/plate.feb
+examples/cranial-plate/plate.log
+examples/cranial-plate/plate.xplt
+work-batch4/
