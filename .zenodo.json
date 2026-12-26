@@ -1,0 +1,21 @@
+{
+  "title": "3D-Printed Implants — structured open database",
+  "description": "Structured open database of 3D-printed implants: 265 regulatory-cleared devices (FDA/EU/NMPA/PMDA/MFDS), 25 materials, 26 design parameters, 32 standards, 28 companies, 64 evidence records, 33 patents, 31 process windows, plus a cranial-plate workflow example with lattice/porosity/pre-print tools and an FEBio simulation example. Every record sourced. Research/education only, not for clinical use. Code: Apache-2.0. Data and docs: CC BY 4.0. Third-party content remains under its own source/licence as cited per record.",
+  "creators": [
+    {
+      "name": "sunyeung222"
+    }
+  ],
+  "keywords": [
+    "3d printing",
+    "additive manufacturing",
+    "medical devices",
+    "implants",
+    "cranial plate",
+    "open data"
+  ],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "version": "0.1.0"
+}

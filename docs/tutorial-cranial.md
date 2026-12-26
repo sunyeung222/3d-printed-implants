@@ -101,3 +101,21 @@ python3 examples/cranial-plate/run_all.py
 ```
 
 Runs steps 2–4 in sequence (simulation only if `FEBIO_BIN` is set).
+
+## 6. Troubleshooting / 常见报错
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `ModuleNotFoundError: numpy` | numpy not installed | `pip install numpy` (only dependency of the tools) |
+| Porosity far from target | cell size too large vs block size | use `--cell` ≤ size/5; check the printed estimate, it is a mesh estimate, not a measurement |
+| `preprint_check` reports non-manifold WARN | marching-tetrahedra surface artefacts in the synthetic example | expected for the demo plate; for real designs repair the mesh in your CAD/mesh tool and re-check |
+| Overhang fraction high (>40% WARN) | curved shell underside | add supports / change build orientation; the check only reports geometry |
+| FEBio script says "not run" | `FEBIO_BIN` not set or FEBio not installed | install FEBio (https://febio.org/), then `FEBIO_BIN=/path/to/febio4 python3 examples/cranial-plate/febio_plate.py --run` |
+| STL units look 25.4× off | inch/mm mix-up on import | re-export in mm; bounding box of the demo plate must read 90.0 x 90.0 x 17.6 mm |
+
+## 中文要点
+
+- 全流程：公开/合成数据 → 3D Slicer 分割（操作教程，未跑 GUI）→ 参数化设计与晶格 → FEBio 仿真 → 打印前检查；一条命令 `python3 examples/cranial-plate/run_all.py`。
+- 示例几何为程序化合成，非患者数据；真实影像请用 AutoImplant 等公开数据集并遵守其许可，禁止上传未脱敏患者数据。
+- 孔隙率/壁厚为网格估计，打印件须实测；仿真参数为演示值，不是经验证的器械仿真。
+- 仅供研究学习，不可直接用于临床。
