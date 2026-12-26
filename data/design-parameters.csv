@@ -1,0 +1,11 @@
+parameter,range_or_value,finding,evidence_type,source
+pore size,300-600 um,most favorable range for bone ingrowth/osseointegration in orthopedic porous structures,narrative review,Bioengineering 2025;12:955 doi:10.3390/bioengineering12090955
+pore size,600 um vs 300/900 um,600 um SLM porous Ti (65% porosity) best fixation and ingrowth in rabbit femur at 2-8 weeks,in vivo animal,Taniguchi et al. Mater Sci Eng C 2016 (ScienceDirect S0928493115305002)
+porosity,50-80%,below ~50% may limit ingrowth; 80-90% can compromise strength,narrative review,Bioengineering 2025;12:955
+porosity,65-75%,Voronoi LPBF structures in this range reported favorable mechanics/osteogenesis,review of primary studies,Yao et al. Int J Bioprint 2026 doi:10.36922/IJB026160143
+pore size at 70% porosity,700 um,"optimal osteogenic gene expression/ALP/in vivo ingrowth in cited study; 400 too small, 900 too large",review of primary studies,Yao et al. Int J Bioprint 2026 doi:10.36922/IJB026160143
+permeability,400-650 um pore increase,"permeability and wall shear stress rise, promoting osteoblast penetration; beyond 650 um shear falls (CFD)",computational,Yao et al. Int J Bioprint 2026 (citing Ouyang et al.)
+micromotion,<150 um (ideally <40-50 um),interfacial micromotion above threshold risks fibrous encapsulation instead of bone ingrowth,clinical review,OrthopaedicsOne cementless fixation review (accessed 2026-12-26)
+bone-implant gap,<0.5 mm,intimate gap target for cementless biologic fixation,clinical review,OrthopaedicsOne cementless fixation review
+lattice architecture,TPMS (gyroid/diamond) vs strut-based,TPMS gives smooth curvature and permeability; strut lattices concentrate stress at nodes - design choice trades mechanics vs biology,review,Yao et al. Int J Bioprint 2026
+surface roughness,as-built AM vs blasted/etched,rough AM surfaces aid friction/fixation but loose powder must be removed and verified,guidance,FDA Technical Considerations for Additive Manufactured Medical Devices (2017)
