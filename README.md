@@ -13,11 +13,13 @@ could not be verified are marked `unknown` rather than guessed.
 
 | File | Records | Contents |
 |---|---|---|
-| `data/devices.csv` | 110 | FDA 510(k)-cleared 3D-printed implants (108 with verified 510(k) numbers): device, manufacturer, anatomy, material, process, 510(k) number/year — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental, limb salvage |
+| `data/devices.csv` | 188 | 3D-printed implants by regulatory route: 135 with verified FDA 510(k) numbers, plus FDA PMA/HDE/De Novo, CE-marked (EU) standard products and EU MDR custom-made devices (not CE-marked, labelled as such in `source`) — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental (incl. subperiosteal), trauma, limb salvage |
 | `data/materials.csv` | 25 | Implant materials (Ti alloys incl. Ti-6Al-7Nb/TiZr/Ti-13Nb-13Zr, CoCr, tantalum, niobium, PEEK/CFR-PEEK/PEKK, zirconia, alumina, HA, β-TCP, bioactive glass, Mg/Zn alloys, 316L, PCL/PLA, NiTi, UHMWPE): AM processes, modulus/strength ranges, standards, post-processing, sterilization |
 | `data/design-parameters.csv` | 26 | Pore size / porosity / lattice (TPMS, BCC, honeycomb) evidence for bone ingrowth, fatigue, roughness, cleaning validation, wall thickness, coatings, sterilization effects — with DOI/literature citations |
 | `data/standards.csv` | 32 | ASTM / ISO / FDA / EU / IMDRF standards and guidance for AM implants: scope, version, applicability |
 | `data/companies.csv` | 28 | Major AM implant manufacturers: product lines, materials, processes, notable products, HQ country |
+| `data/evidence.csv` | 33 | Clinical evidence: systematic reviews/meta-analyses, RCTs and cohorts on AM implants (spine, hip/pelvis, dental, CMF, trauma, knee, ankle) with verified DOIs; note some trauma/knee rows cover printed models/instrumentation, not the implant itself |
+| `data/processes.csv` | 31 | AM process x material-class parameter windows (LPBF/SLM, EBM, DED, binder jetting, FDM/FFF, SLS, SLA/DLP, material jetting, robocasting, cold spray): layer thickness, atmosphere, post-processing, limitations — unverified values marked `unknown` |
 
 See `docs/qc-checklist.md` for print-parameter and quality-control checklists
 (general public knowledge; no proprietary production data), and `docs/benchmark.md`
@@ -48,8 +50,9 @@ when reusing.
 
 ## 中文说明
 
-3D 打印（增材制造）医疗植入物的结构化开放数据库：FDA 已获批器械 110 条（108 条带
-核实 510(k) 号）、材料 25 种、骨长入设计参数 26 条、标准/指南 32 条、厂商 28 家，
+3D 打印（增材制造）医疗植入物的结构化开放数据库：器械 188 条（135 条带核实 FDA 510(k) 号，另含 PMA/HDE/De Novo、
+CE 标记欧洲器械与 EU MDR 定制器械）、材料 25 种、骨长入设计参数 26 条、标准/指南 32 条、
+厂商 28 家、临床证据 33 条（带 DOI）、工艺参数窗 31 条，
 另有打印与质检清单及同领域对标（`docs/benchmark.md`）。每条记录带出处，查不到的标 `unknown`，
 绝不编造 510(k) 号或力学数值。**本库仅供信息与工程参考，不是医疗建议**，临床决策
 请遵医嘱与厂家说明书。代码 MIT 许可，数据 CC BY 4.0（引用请注明本库）。

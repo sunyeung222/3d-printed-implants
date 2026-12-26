@@ -28,6 +28,12 @@ devices = load("devices.csv", ["device","manufacturer","anatomy","material","pro
 load("design-parameters.csv", ["parameter","range_or_value","finding","source"])
 load("standards.csv", ["standard_id","title","scope","year_or_version","applies_to","source"])
 load("companies.csv", ["company","headquarters_country","product_lines","materials","processes","notable_products","source"])
+evidence = load("evidence.csv", ["study","authors","year","design","anatomy","device_or_material","sample_size","key_finding","doi","source"])
+load("processes.csv", ["process","material_class","typical_parameters","layer_thickness_um","build_atmosphere","post_processing","implant_applications","limitations","source"])
+dois = [r["doi"].strip().lower() for r in evidence]
+if len(dois) != len(set(dois)): errors.append("evidence.csv: duplicate DOI")
+for i, r in enumerate(evidence, start=2):
+    if not r["doi"].strip().startswith("10."): errors.append(f"evidence.csv line {i}: bad DOI {r['doi']!r}")
 
 seen = set()
 for i, r in enumerate(devices, start=2):
