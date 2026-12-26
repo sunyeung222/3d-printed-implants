@@ -9,6 +9,7 @@ import sys
 
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.fonttype"] = "none"
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
@@ -20,7 +21,7 @@ sys.path.insert(0, HERE)
 from mesh_min import read_stl  # noqa: E402
 
 
-def render_mesh(tris, path, title, max_tris=4000):
+def render_mesh(tris, path, title, max_tris=350):
     if len(tris) > max_tris:
         idx = np.linspace(0, len(tris) - 1, max_tris).astype(int)
         tris = tris[idx]
@@ -62,7 +63,7 @@ def main():
         xyz = np.array([nodes[i - 1] for i in ids])
         mag = np.array([np.linalg.norm(disp[i]) for i in ids])
         fig, ax = plt.subplots(figsize=(6, 5))
-        sc = ax.scatter(xyz[:, 0], xyz[:, 1], c=mag, s=8, cmap="viridis")
+        sc = ax.scatter(xyz[:, 0], xyz[:, 1], c=mag, s=8, rasterized=True, cmap="viridis")
         fig.colorbar(sc, ax=ax, label="|displacement| (mm)")
         ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
         ax.set_aspect("equal")
@@ -71,7 +72,7 @@ def main():
                      fontsize=10)
         fig.tight_layout()
         out = os.path.join(img, "febio-displacement.svg")
-        fig.savefig(out, dpi=150)
+        fig.savefig(out, dpi=80)
         plt.close(fig)
         print("wrote", out, f"max|u|={mag.max():.4f} mm")
 
