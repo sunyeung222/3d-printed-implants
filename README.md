@@ -10,7 +10,7 @@ a `source`; unverified values are marked `unknown` （待核实）, never guesse
 > does not recommend any device, material, or treatment. The example plate
 > is synthetic geometry, not patient data and not a device design.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661232.svg)](https://doi.org/10.5281/zenodo.25661232)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25675632.svg)](https://doi.org/10.5281/zenodo.25675632)
 
 ![Synthetic cranial plate](docs/images/cranial-plate.svg)
 ![Gyroid lattice](docs/images/lattice.svg)
@@ -73,7 +73,7 @@ for how this dataset compares with other GitHub repositories in the field.
 - [ ] More anatomy worked examples (same synthetic-first approach)
 - [ ] Static searchable web view of the tables (GitHub Pages)
 - [x] Bilingual glossary + data dictionary
-- [x] Zenodo release DOI for citable snapshots (10.5281/zenodo.25661232)
+- [x] Zenodo release DOI for citable snapshots (10.5281/zenodo.25675632)
 
 ## Contributing
 
