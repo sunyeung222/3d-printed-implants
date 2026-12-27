@@ -10,6 +10,8 @@ a `source`; unverified values are marked `unknown` （待核实）, never guesse
 > does not recommend any device, material, or treatment. The example plate
 > is synthetic geometry, not patient data and not a device design.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661232.svg)](https://doi.org/10.5281/zenodo.25661232)
+
 ![Synthetic cranial plate](docs/images/cranial-plate.svg)
 ![Gyroid lattice](docs/images/lattice.svg)
 ![FEBio demo displacement](docs/images/febio-displacement.svg)
