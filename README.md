@@ -57,8 +57,10 @@ pre-print check): [`docs/tutorial-cranial.md`](docs/tutorial-cranial.md).
 | `data/evidence.csv` | 76 | Clinical evidence: systematic reviews/meta-analyses, RCTs and cohorts on AM implants (spine, hip/pelvis, dental, CMF, trauma, knee, ankle) with verified DOIs (incl. tumour/limb-salvage prostheses, cranial repair, subperiosteal dental implants long-term follow-up); note some trauma/knee rows cover printed models/instrumentation, not the implant itself |
 | `data/patents.csv` | 33 | Key AM-implant patents (porous lattice, spinal cages, acetabular cups, PEEK printing, dental, custom CMF): publication number, title, assignee, priority year — each verified on Google Patents |
 | `data/processes.csv` | 31 | AM process x material-class parameter windows (LPBF/SLM, EBM, DED, binder jetting, FDM/FFF, SLS, SLA/DLP, material jetting, robocasting, cold spray): layer thickness, atmosphere, post-processing, limitations — unverified values marked `unknown` |
+| `data/glossary.csv` | 20 | Verified bilingual glossary terms with sources (AM, patient-matched/custom-made/adaptable, lattice/TPMS, LPBF/EBM/DED, HIP, osseointegration, design envelope, production V&V) |
+| `data/data-dictionary.csv` | 83 | Field definitions across 10 tables: unit, allowed values, `unknown` semantics, source requirement |
 
-See `docs/timeline.md` for a sourced history of AM implants (1985–2022), `docs/qc-checklist.md` for print-parameter and quality-control checklists
+See `docs/glossary.md` for the bilingual controlled glossary, `docs/timeline.md` for a sourced history of AM implants (1985–2022), `docs/qc-checklist.md` for print-parameter and quality-control checklists
 (general public knowledge; no proprietary production data), and `docs/benchmark.md`
 for how this dataset compares with other GitHub repositories in the field.
 
@@ -70,7 +72,8 @@ for how this dataset compares with other GitHub repositories in the field.
       pre-print check, FEBio demo model, tutorial, tests
 - [ ] More anatomy worked examples (same synthetic-first approach)
 - [ ] Static searchable web view of the tables (GitHub Pages)
-- [ ] Zenodo release DOI for citable snapshots
+- [x] Bilingual glossary + data dictionary
+- [x] Zenodo release DOI for citable snapshots (10.5281/zenodo.25661232)
 
 ## Contributing
 
@@ -101,6 +104,7 @@ under its own licence; only bibliographic references are included here.
 快速开始：`python3 examples/cranial-plate/run_all.py`（需 Python 3 + numpy；
 FEBio 仿真仅在设置 `FEBIO_BIN` 时运行，未设置时只生成模型文件并明说未运行）。
 
+术语：`docs/glossary.md` 双语术语表，`data/glossary.csv` 机读词表，`data/data-dictionary.csv` 字段字典。
 数据表：器械 306 条（201 条带核实 FDA 510(k) 号，另含 PMA/HDE/De Novo、
 CE 标记欧洲器械与 EU MDR 定制器械）、材料 25 种、骨长入设计参数 26 条、
 标准/指南 32 条、厂商 45 家、临床证据 76 条（带 DOI）、工艺参数窗 31 条，

@@ -1,0 +1,84 @@
+table,field,description_en,description_zh,unit,allowed_values,unknown_semantics,source_requirement
+companies.csv,company,Company/manufacturer name,公司/厂家名,—,free text,never blank,company/regulator source
+companies.csv,headquarters_country,Headquarters country as sourced,来源注明的总部国家,—,country name/code,unknown if unverified,company source
+companies.csv,product_lines,AM implant product lines,增材植入物产品线,—,free text,unknown if not stated,company/manufacturer source
+companies.csv,materials,Materials used/stated for company products,公司产品使用/注明的材料,—,free text list,unknown if not stated,company/manufacturer source
+companies.csv,processes,AM processes used/stated by company,公司使用/注明的增材工艺,—,free text list,unknown if not stated,company/manufacturer source
+companies.csv,notable_products,Notable products/examples,代表产品/示例,—,free text,unknown if none verified,company/manufacturer source
+companies.csv,source,Verifiable source for the company row,公司行可核查出处,URL,non-empty; URL preferred,never blank in validated rows,company/regulator URL
+data-dictionary.csv,table,CSV table file name in data/,data/ 下 CSV 表文件名,—,file name ending .csv,never blank,must match an existing data table
+data-dictionary.csv,field,Column/field name in the table,表中的列/字段名,—,exact CSV header,never blank,must match CSV header exactly
+data-dictionary.csv,description_en,English field meaning,字段含义（英文）,—,free text,never blank,repository data model
+data-dictionary.csv,description_zh,Chinese field meaning,字段含义（中文）,—,free text,never blank,repository data model
+data-dictionary.csv,unit,Unit or designation system for field values,字段值单位或代号体系,—,unit text or —,— means no unit applies,state unit before numeric reuse
+data-dictionary.csv,allowed_values,Allowed values or value format,允许值或值格式,—,free text / enumerated list,never blank,validator and contributors follow this format
+data-dictionary.csv,unknown_semantics,Meaning of unknown/blank values in this field,该字段 unknown/空值的含义,—,free text,never blank,unknown never means zero unless stated
+data-dictionary.csv,source_requirement,Source requirement for values in this field,该字段值的出处要求,—,free text,never blank,contributors must meet this requirement
+design-parameters.csv,parameter,Design parameter name,设计参数名,—,free text,never blank,literature/standard source
+design-parameters.csv,range_or_value,Reported range or value with unit as sourced,来源报告的范围或数值及单位,as stated,free text with unit,unknown means no verified value recorded,source must state value/unit/condition
+design-parameters.csv,finding,Finding or implication as reported,原文报告的发现或含义,—,free text,never blank in validated rows,must match source; no clinical recommendation added
+design-parameters.csv,evidence_type,Evidence type/source class,证据类型/来源类别,—,free text,unknown if not classified,paper/standard source
+design-parameters.csv,source,Verifiable source for the parameter row,参数行可核查出处,URL,non-empty; DOI/URL preferred,never blank in validated rows,literature/standard URL or DOI
+devices.csv,device,Device/product name as sourced,来源注明的器械/产品名,—,free text,unknown only if product identity cannot be verified,manufacturer/regulator source
+devices.csv,manufacturer,Manufacturer name,厂家名,—,free text,unknown if not stated,manufacturer/regulator source
+devices.csv,anatomy,Anatomical site/application area,解剖部位/应用区域,—,free text,unknown if not stated,source wording required
+devices.csv,material,Implant material as sourced,来源注明的植入物材料,—,free text,"unknown means unverified, not material-free",manufacturer/regulator/literature source
+devices.csv,process,Additive manufacturing process as sourced,来源注明的增材制造工艺,—,free text; prefer LPBF/EBM/DED controlled terms,unknown means process unverified,source must support process claim
+devices.csv,fda_510k,FDA 510(k) number where applicable,适用的 FDA 510(k) 编号,identifier,K###### or unknown,"unknown means no verified 510(k) number recorded, not proof of no clearance",FDA/manufacturer source; format validated
+devices.csv,year,Clearance/launch/record year as sourced,来源注明的许可/上市/记录年份,year,four-digit year or unknown,unknown if year unverified,source required
+devices.csv,region,Regulatory region for the record,记录的监管地区,—,US | EU | CN | JP | KR | unknown,unknown means region not verified,regulator/manufacturer source
+devices.csv,regulatory_id,Region-specific regulatory identifier or route note,地区特异监管编号或路径说明,—,free text identifier/note,unknown if no verified identifier,regulator/manufacturer source
+devices.csv,source,Verifiable source for the device row,器械行可核查出处,URL,non-empty; URL preferred,never blank in validated rows,regulator/manufacturer/literature URL
+evidence.csv,study,Study citation label/title,研究引用标签/标题,—,free text,never blank,paper source
+evidence.csv,authors,Study authors as cited,引用注明的作者,—,free text,unknown if author list not checked,paper source
+evidence.csv,year,Publication year,发表年份,year,four-digit year,never blank in validated rows,paper source
+evidence.csv,design,Study design,研究设计,—,free text,unknown if design not stated,paper source
+evidence.csv,anatomy,Anatomical site/application,解剖部位/应用,—,free text,unknown if not stated,paper source
+evidence.csv,device_or_material,Device/material studied,研究的器械/材料,—,free text,never blank in validated rows,paper source
+evidence.csv,sample_size,Sample size as reported,报告的样本量,count,numeric/text as reported,unknown if not reported in checked source,paper source
+evidence.csv,key_finding,Main finding as reported with qualification,原文报告的主要发现及限定,—,free text,never blank in validated rows,must match paper wording/numbers
+evidence.csv,doi,Digital Object Identifier,DOI,DOI,starts with 10.; unique in table,never blank in validated rows,DOI must be verified
+evidence.csv,source,Verifiable source URL for evidence row,证据行可核查来源 URL,URL,non-empty; URL preferred,never blank in validated rows,publisher/PubMed/PMC URL
+glossary.csv,term_id,Stable glossary term identifier,稳定的术语表词条编号,—,IMP-T###; unique,never blank,repository-controlled ID
+glossary.csv,term_en,Preferred English term,首选英文术语,—,unique case-insensitively,never blank,source-supported term
+glossary.csv,term_zh,Preferred Chinese term,首选中文术语,—,free text,never blank for verified terms,translation of preferred term
+glossary.csv,abbreviation,Abbreviation if the term has one,术语缩写（如有）,—,free text,blank means no abbreviation recorded,source-supported abbreviation
+glossary.csv,aliases,"Synonyms, trade labels or near aliases",同义词、商品标签或近义别名,—,semicolon-separated free text,blank means none recorded,aliases do not replace preferred term
+glossary.csv,scope,Terminology scope/category in this repository,本库术语范围/类别,—,free text category,never blank for verified terms,repository scope label
+glossary.csv,definition_en,English definition in repository wording,英文定义（本库表述）,—,free text,never blank for verified terms,must be supported by source field
+glossary.csv,definition_zh,Chinese definition in repository wording,中文定义（本库表述）,—,free text,never blank for verified terms,must match English definition meaning
+glossary.csv,notes,"Scope limits, distinctions and misuse warnings",范围限定、区别与误用提醒,—,free text,blank only if no qualification needed,must not add unsourced clinical advice
+glossary.csv,source,Verifiable source supporting term and definition,支持术语与定义的可核查出处,URL,must contain http URL for verified terms,never blank for verified terms,standard/regulator/IFU/literature source
+glossary.csv,status,Glossary verification status,术语表核实状态,—,verified | pending-source | deprecated,never blank,verified requires definitions and source
+materials.csv,material,Material name/grade,材料名/牌号,—,free text,never blank,standard/manufacturer/literature source
+materials.csv,family,Material family/class,材料族/类别,—,free text,unknown if family not stated,source required
+materials.csv,am_processes,Additive processes used/stated for the material,该材料使用/注明的增材工艺,—,free text list,unknown if not stated,source must support process pairing
+materials.csv,elastic_modulus_gpa,Elastic modulus range/value as sourced,来源注明的弹性模量范围/数值,GPa,numeric range/text,"unknown means unverified, not zero stiffness",standard/literature/manufacturer source with condition
+materials.csv,tensile_strength_mpa,Tensile strength range/value as sourced,来源注明的抗拉强度范围/数值,MPa,numeric range/text,"unknown means unverified, not zero strength",standard/literature/manufacturer source with condition
+materials.csv,typical_applications,Typical implant applications stated by source; not a recommendation,来源注明的典型植入应用；非推荐,—,free text,unknown if not stated,source wording required
+materials.csv,standards,Relevant standards/specifications,相关标准/规范,—,free text list,unknown if none verified,standard source
+materials.csv,post_processing,Post-processing routes stated for the material/process,该材料/工艺注明的后处理路线,—,free text,unknown if not stated,source required
+materials.csv,sterilization,Sterilization compatibility/methods as sourced,来源注明的灭菌相容性/方法,—,free text,"unknown means unverified, not sterile",manufacturer/standard/literature source
+materials.csv,source,Verifiable source for the material row,材料行可核查出处,URL,non-empty; URL preferred,never blank in validated rows,standard/manufacturer/literature URL
+patents.csv,publication_number,Patent publication number,专利公开号,identifier,unique in table,never blank,Google Patents source
+patents.csv,title,Patent title,专利标题,—,free text,never blank in validated rows,Google Patents source
+patents.csv,assignee,Assignee/applicant as listed,列明的受让人/申请人,—,free text,unknown if not listed,Google Patents source
+patents.csv,priority_year,Priority year,优先权年份,year,four-digit year,unknown if not listed,Google Patents source
+patents.csv,family_or_status,Patent family/status note,专利族/状态说明,—,free text,unknown if status not checked,Google Patents source; recheck before quoting legal status
+patents.csv,topic,Repository topic label for the patent,本库给专利的主题标签,—,free text,unknown if not classified,based on patent title/abstract
+patents.csv,source,Google Patents source URL,Google Patents 来源 URL,URL,must contain patents.google.com/patent/,never blank,Google Patents URL validated
+processes.csv,process,Additive manufacturing process,增材制造工艺,—,free text; prefer controlled AM terms,never blank,standard/literature/manufacturer source
+processes.csv,material_class,Material class for the parameter window,参数窗对应的材料类别,—,free text,never blank in validated rows,source required
+processes.csv,typical_parameters,Typical parameter window as sourced,来源注明的典型参数窗,as stated,free text with units,"unknown means unverified window, not no parameters",source must state parameters/conditions
+processes.csv,layer_thickness_um,Typical layer thickness range,典型层厚范围,µm,numeric range/text,unknown if not stated,source required
+processes.csv,build_atmosphere,Build atmosphere/environment,构建气氛/环境,—,free text,unknown if not stated,source required
+processes.csv,post_processing,Typical post-processing for process/material class,该工艺/材料类别的典型后处理,—,free text,unknown if not stated,source required
+processes.csv,implant_applications,Implant applications stated by source; not a recommendation,来源注明的植入应用；非推荐,—,free text,unknown if not stated,source wording required
+processes.csv,limitations,Known limitations as sourced,来源注明的已知限制,—,free text,unknown if not assessed,source required
+processes.csv,source,Verifiable source for process row,工艺行可核查出处,URL,non-empty; URL preferred,never blank in validated rows,standard/literature/manufacturer URL
+standards.csv,standard_id,Standard/guidance identifier,标准/指南编号,—,identifier text,never blank,standards body/regulator source
+standards.csv,title,Standard/guidance title,标准/指南标题,—,free text,never blank in validated rows,standards body/regulator source
+standards.csv,scope,Scope summary in repository wording,范围摘要（本库表述）,—,free text,unknown if scope not checked,must be supported by source
+standards.csv,year_or_version,Year/version/edition,年份/版本/版次,—,free text,unknown if version unverified,standards body/regulator source
+standards.csv,applies_to,Applicability to AM implants/processes,对增材植入物/工艺的适用性,—,free text,unknown if applicability not assessed,source/scope based
+standards.csv,source,Verifiable source for the standard row,标准行可核查出处,URL,non-empty; URL preferred,never blank in validated rows,standards body/regulator URL
