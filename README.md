@@ -114,3 +114,19 @@ CE 标记欧洲器械与 EU MDR 定制器械）、材料 25 种、骨长入设�
 许可证：代码 Apache-2.0，自有数据与文档 CC BY 4.0（引用见 `CITATION.cff`）；
 第三方内容（教程链接的公开数据集、数据表中引用的标准与论文）保留其原有
 许可，本库仅含书目引用。贡献规则见 `CONTRIBUTING.md`。
+
+---
+
+## Support
+
+This is independent, self-funded research with no institutional or company
+backing. If this database is useful to you, a small donation helps cover
+computing, hosting and archiving costs.
+
+Donations are accepted in **USDC on Base network** only:
+
+`0x83060b5f333c68658a36ee143eeec7f6ec46bc46`
+
+Please send **USDC on the Base network** to this address. Do not send other
+tokens or use other networks (such as Ethereum mainnet or Tron); funds sent
+on the wrong network may be lost.
