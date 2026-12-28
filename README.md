@@ -49,12 +49,12 @@ pre-print check): [`docs/tutorial-cranial.md`](docs/tutorial-cranial.md).
 
 | File | Records | Contents |
 |---|---|---|
-| `data/devices.csv` | 318 | 3D-printed implants by region/regulatory route (`region`, `regulatory_id` columns): US 219 (213 with verified FDA 510(k) numbers, plus PMA/HDE/De Novo), EU 38 (CE-marked standard products and EU MDR custom-made, labelled in `source`), CN 31 (NMPA registrations, e.g. AK Medical), JP 11 (PMDA), KR 10 (MFDS), 9 region unknown — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental (incl. subperiosteal), trauma, limb salvage |
+| `data/devices.csv` | 319 | 3D-printed implants by region/regulatory route (`region`, `regulatory_id` columns): US 220 (214 with verified FDA 510(k) numbers, plus PMA/HDE/De Novo), EU 38 (CE-marked standard products and EU MDR custom-made, labelled in `source`), CN 31 (NMPA registrations, e.g. AK Medical), JP 11 (PMDA), KR 10 (MFDS), 9 region unknown — spine, hip, knee, shoulder, ankle/foot, craniofacial, dental (incl. subperiosteal), trauma, limb salvage |
 | `data/materials.csv` | 25 | Implant materials (Ti alloys incl. Ti-6Al-7Nb/TiZr/Ti-13Nb-13Zr, CoCr, tantalum, niobium, PEEK/CFR-PEEK/PEKK, zirconia, alumina, HA, β-TCP, bioactive glass, Mg/Zn alloys, 316L, PCL/PLA, NiTi, UHMWPE): AM processes, modulus/strength ranges, standards, post-processing, sterilization |
 | `data/design-parameters.csv` | 26 | Pore size / porosity / lattice (TPMS, BCC, honeycomb) evidence for bone ingrowth, fatigue, roughness, cleaning validation, wall thickness, coatings, sterilization effects — with DOI/literature citations |
-| `data/standards.csv` | 32 | ASTM / ISO / FDA / EU / IMDRF standards and guidance for AM implants: scope, version, applicability |
-| `data/companies.csv` | 48 | Major AM implant manufacturers: product lines, materials, processes, notable products, HQ country |
-| `data/evidence.csv` | 127 | Clinical evidence: systematic reviews/meta-analyses, RCTs and cohorts on AM implants (spine, hip/pelvis, dental, CMF, trauma, knee, ankle) with verified DOIs (incl. tumour/limb-salvage prostheses, cranial repair, subperiosteal dental implants long-term follow-up); note some trauma/knee rows cover printed models/instrumentation, not the implant itself |
+| `data/standards.csv` | 36 | ASTM / ISO / FDA / EU / IMDRF standards and guidance for AM implants: scope, version, applicability |
+| `data/companies.csv` | 49 | Major AM implant manufacturers: product lines, materials, processes, notable products, HQ country |
+| `data/evidence.csv` | 133 | Clinical evidence: systematic reviews/meta-analyses, RCTs and cohorts on AM implants (spine, hip/pelvis, dental, CMF, trauma, knee, ankle) with verified DOIs (incl. tumour/limb-salvage prostheses, cranial repair, subperiosteal dental implants long-term follow-up); note some trauma/knee rows cover printed models/instrumentation, not the implant itself |
 | `data/patents.csv` | 33 | Key AM-implant patents (porous lattice, spinal cages, acetabular cups, PEEK printing, dental, custom CMF): publication number, title, assignee, priority year — each verified on Google Patents |
 | `data/processes.csv` | 31 | AM process x material-class parameter windows (LPBF/SLM, EBM, DED, binder jetting, FDM/FFF, SLS, SLA/DLP, material jetting, robocasting, cold spray): layer thickness, atmosphere, post-processing, limitations — unverified values marked `unknown` |
 | `data/glossary.csv` | 20 | Verified bilingual glossary terms with sources (AM, patient-matched/custom-made/adaptable, lattice/TPMS, LPBF/EBM/DED, HIP, osseointegration, design envelope, production V&V) |
@@ -105,9 +105,9 @@ under its own licence; only bibliographic references are included here.
 FEBio 仿真仅在设置 `FEBIO_BIN` 时运行，未设置时只生成模型文件并明说未运行）。
 
 术语：`docs/glossary.md` 双语术语表，`data/glossary.csv` 机读词表，`data/data-dictionary.csv` 字段字典。
-数据表：器械 318 条（213 条带核实 FDA 510(k) 号，另含 PMA/HDE/De Novo、
+数据表：器械 319 条（214 条带核实 FDA 510(k) 号，另含 PMA/HDE/De Novo、
 CE 标记欧洲器械与 EU MDR 定制器械）、材料 25 种、骨长入设计参数 26 条、
-标准/指南 32 条、厂商 48 家、临床证据 127 条（带 DOI）、工艺参数窗 31 条，
+标准/指南 36 条、厂商 49 家、临床证据 133 条（带 DOI）、工艺参数窗 31 条，
 另有打印质检清单（`docs/qc-checklist.md`）、同领域对标
 （`docs/benchmark.md`）与颅骨修补板教程（`docs/tutorial-cranial.md`）。
 
