@@ -9,7 +9,7 @@
   "local_git_head": null,
   "zenodo_concept_doi": null,
   "zenodo_version_doi": "10.5281/zenodo.25675632",
-  "generated_at": "2026-12-30T19:46:01+08:00",
+  "generated_at": "2026-12-31T13:43:15+08:00",
   "generated_by": "scripts/status.py (counts computed from data/*.csv)",
   "tables": [
     {
@@ -113,10 +113,10 @@
         "doi",
         "source"
       ],
-      "rows": 357,
-      "unique_rows": 357,
+      "rows": 387,
+      "unique_rows": 387,
       "first_field": "study",
-      "first_field_unique": 357,
+      "first_field_unique": 387,
       "empty_cells": 0,
       "unknown_cells": 4,
       "completeness": 1.0,
@@ -236,8 +236,8 @@
       "core_included": true
     }
   ],
-  "total_record_count": 995,
-  "core_record_count": 892,
+  "total_record_count": 1025,
+  "core_record_count": 922,
   "core_definition": "Sum of rows over all data/*.csv business tables, excluding glossary.csv and data-dictionary.csv. This is a record count across tables of different kinds (entities, evidence, regulatory records, reference rows), not a count of unique entities.",
   "core_tables": [
     "companies",
@@ -269,7 +269,7 @@
       "data-dictionary": 0,
       "design-parameters": 0,
       "devices": 10,
-      "evidence": 214,
+      "evidence": 244,
       "glossary": 0,
       "materials": 0,
       "patents": 0,
@@ -278,7 +278,7 @@
     },
     "tables_ahead_or_behind": {
       "devices": 10,
-      "evidence": 214
+      "evidence": 244
     },
     "summary": "Local copy is ahead of the last pushed snapshot; unpushed records are accumulating locally."
   }
