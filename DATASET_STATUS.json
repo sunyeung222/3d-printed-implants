@@ -9,7 +9,7 @@
   "local_git_head": null,
   "zenodo_concept_doi": null,
   "zenodo_version_doi": "10.5281/zenodo.25675632",
-  "generated_at": "2026-12-31T13:43:15+08:00",
+  "generated_at": "2027-01-01T17:02:15+08:00",
   "generated_by": "scripts/status.py (counts computed from data/*.csv)",
   "tables": [
     {
@@ -113,12 +113,12 @@
         "doi",
         "source"
       ],
-      "rows": 387,
-      "unique_rows": 387,
+      "rows": 417,
+      "unique_rows": 417,
       "first_field": "study",
-      "first_field_unique": 387,
+      "first_field_unique": 417,
       "empty_cells": 0,
-      "unknown_cells": 4,
+      "unknown_cells": 5,
       "completeness": 1.0,
       "core_included": true
     },
@@ -236,8 +236,8 @@
       "core_included": true
     }
   ],
-  "total_record_count": 1025,
-  "core_record_count": 922,
+  "total_record_count": 1055,
+  "core_record_count": 952,
   "core_definition": "Sum of rows over all data/*.csv business tables, excluding glossary.csv and data-dictionary.csv. This is a record count across tables of different kinds (entities, evidence, regulatory records, reference rows), not a count of unique entities.",
   "core_tables": [
     "companies",
@@ -253,7 +253,7 @@
     "data-dictionary",
     "glossary"
   ],
-  "unknown_cells_total": 379,
+  "unknown_cells_total": 380,
   "unique_entity_estimate": null,
   "unique_entity_estimate_method": "Not estimated: tables have no stable cross-table entity IDs yet, so a unique-entity total would be false precision. Per-table first_field_unique is reported as the only defensible approximation.",
   "last_pushed_at": "2026-12-28T17:36:00+08:00",
@@ -269,7 +269,7 @@
       "data-dictionary": 0,
       "design-parameters": 0,
       "devices": 10,
-      "evidence": 244,
+      "evidence": 274,
       "glossary": 0,
       "materials": 0,
       "patents": 0,
@@ -278,7 +278,7 @@
     },
     "tables_ahead_or_behind": {
       "devices": 10,
-      "evidence": 244
+      "evidence": 274
     },
     "summary": "Local copy is ahead of the last pushed snapshot; unpushed records are accumulating locally."
   }
